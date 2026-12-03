@@ -43,7 +43,7 @@ export function AwardBadge({ label = "Best Paper Award", sub = "ICCMM-26" }: { l
       <div className="relative overflow-hidden">
         <div className="font-display text-xl font-medium tracking-tight md:text-2xl">{label}</div>
         <div className="label mt-1 text-violet">{sub}</div>
-        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 animate-[sweep_3.2s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 animate-[sweep_3.2s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/60 to-transparent mix-blend-overlay" />
       </div>
       <style>{`@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(450%)}}`}</style>
     </motion.div>
