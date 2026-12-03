@@ -8,16 +8,18 @@ const INK = "#111111";
 const MUTED = "#555555";
 
 const s = StyleSheet.create({
-  page: { paddingVertical: 30, paddingHorizontal: 36, fontFamily: "Helvetica", fontSize: 9.2, color: INK, lineHeight: 1.35 },
-  name: { fontSize: 20, fontFamily: "Helvetica-Bold", letterSpacing: -0.3 },
+  page: { paddingVertical: 26, paddingHorizontal: 36, fontFamily: "Helvetica", fontSize: 9, color: INK, lineHeight: 1.3 },
+  name: { fontSize: 20, fontFamily: "Helvetica-Bold", letterSpacing: -0.3, lineHeight: 1.2, marginBottom: 2 },
   contact: { marginTop: 3, color: MUTED, fontSize: 8.8 },
   bar: { height: 2, width: 46, backgroundColor: LIME, marginTop: 8, marginBottom: 6 },
   tailored: { fontSize: 8, color: MUTED, marginBottom: 2 },
-  h: { fontSize: 10, fontFamily: "Helvetica-Bold", textTransform: "uppercase", letterSpacing: 1, marginTop: 9, marginBottom: 3, paddingBottom: 2, borderBottomWidth: 0.7, borderBottomColor: "#d0d0d0" },
-  row: { flexDirection: "row", justifyContent: "space-between" },
+  h: { fontSize: 10, fontFamily: "Helvetica-Bold", textTransform: "uppercase", letterSpacing: 1, marginTop: 8, marginBottom: 3, paddingBottom: 2, borderBottomWidth: 0.7, borderBottomColor: "#d0d0d0" },
+  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
+  rowMain: { flex: 1, paddingRight: 10 },
+  rowSide: { flexShrink: 0, color: MUTED, textAlign: "right" },
   bold: { fontFamily: "Helvetica-Bold" },
   meta: { color: MUTED },
-  bullet: { flexDirection: "row", marginTop: 1.5 },
+  bullet: { flexDirection: "row", marginTop: 1 },
   dot: { width: 9, color: LIME, fontFamily: "Helvetica-Bold" },
   bt: { flex: 1 },
   link: { color: INK, textDecoration: "none" },
@@ -75,10 +77,10 @@ function Resume({ fit }: { fit: PublicFit | null }) {
         {experience.map((j) => (
           <View key={j.company} style={{ marginBottom: 3 }}>
             <View style={s.row}>
-              <Text>
+              <Text style={s.rowMain}>
                 <Text style={s.bold}>{j.company}</Text> – {j.role}
               </Text>
-              <Text style={s.meta}>{j.period === "Current" ? "Present" : j.period} · {j.location}</Text>
+              <Text style={s.rowSide}>{j.period === "Current" ? "Present" : j.period} · {j.location}</Text>
             </View>
             {j.points.map((pt) => (
               <B key={pt}>{pt}</B>
@@ -102,11 +104,11 @@ function Resume({ fit }: { fit: PublicFit | null }) {
 
         <Text style={s.h}>Education</Text>
         {education.map((e) => (
-          <View key={e.school} style={s.row}>
-            <Text>
+          <View key={e.school} style={[s.row, { marginBottom: 1 }]}>
+            <Text style={s.rowMain}>
               <Text style={s.bold}>{e.school}</Text> – {e.degree}, {e.score}
             </Text>
-            <Text style={s.meta}>{e.period}</Text>
+            <Text style={s.rowSide}>{e.period}</Text>
           </View>
         ))}
 
