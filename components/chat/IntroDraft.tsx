@@ -15,10 +15,9 @@ export function IntroDraft({ initial }: { initial: IntroData }) {
   const shownAt = useRef(Date.now());
   const hp = useRef<HTMLInputElement>(null);
 
-  const mailto = () => {
-    const subject = encodeURIComponent(`Intro: ${initial.name} (${initial.company}) · ${initial.role}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${encodeURIComponent(msg)}`;
-  };
+  const subjectText = `Intro: ${initial.name} (${initial.company}) · ${initial.role}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(msg)}`;
+  const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(msg)}`;
 
   const send = async () => {
     setState("sending");
@@ -35,7 +34,6 @@ export function IntroDraft({ initial }: { initial: IntroData }) {
       } else if (j.fallback === "mailto") {
         setState("mailto");
         cancelIntro();
-        mailto();
       } else {
         setErr(j.error || "Couldn't send. Try again or email him directly.");
         setState("error");
@@ -62,8 +60,11 @@ export function IntroDraft({ initial }: { initial: IntroData }) {
           </motion.div>
         ) : state === "mailto" ? (
           <motion.div key="mail" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[13px] text-muted">
-            Opening your email app with the intro prefilled.{" "}
-            <button type="button" className="text-lime-ink underline" onClick={mailto}>Open again</button>
+            <div className="mb-2">Your intro is ready. Send it from Gmail in one click.</div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-lime px-4 py-1.5 text-[13px] font-medium text-black transition-transform hover:scale-[1.03]">Open in Gmail ↗</a>
+              <a href={mailtoUrl} className="text-xs underline hover:text-fg">Other mail app</a>
+            </div>
           </motion.div>
         ) : (
           <motion.div key="edit" exit={{ opacity: 0 }}>
