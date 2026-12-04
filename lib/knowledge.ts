@@ -99,6 +99,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "Supabase PostGIS", "Groq", "GitHub Actions"],
     tag: "Civic tech · Next.js",
     repo: "https://github.com/Mukassir-Ahmed-Farooqui/SafePlate",
+    live: "https://safeplate-hyderabad.vercel.app",
     stats: [
       { value: 62, label: "Restaurants seeded" },
       { value: 111, label: "Real raid signals" },
