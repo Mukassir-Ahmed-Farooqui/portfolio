@@ -22,6 +22,7 @@ const REASONS: Record<string, string> = {
   "quick-dataset": "LLM data pipeline with cost estimates, grounding checks and full lineage",
   safeplate: "full-stack Next.js + Postgres/PostGIS platform with an LLM extraction pipeline",
   safescreen: "on-device Android app with Keystore-bound PBKDF2 and tamper logging",
+  sitescout: "a chat-driven sandboxed CLI crawler with validated tool calls, SSE streaming and SSRF guards",
   airgap: "offline LLM inference on Android via JNI to ggml, with Vulkan offload",
   experience: "part-time full-stack TypeScript developer at NashtaNow, a food-ordering startup",
   research: "first-author fairness-in-ML paper that won the Best Paper Award at ICCMM-26 (two published papers in total)",

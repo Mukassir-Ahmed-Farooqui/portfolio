@@ -134,18 +134,22 @@ export const projects: Project[] = [
     tag: "On-device AI · Kotlin",
     repo: "https://github.com/Mukassir-Ahmed-Farooqui/Airgap",
   },
-  // TODO: 6th slot held. Candidate (awaiting confirmation): Explainable Fingerprint-Based Blood Group Detection,
-  // https://github.com/Mukassir-Ahmed-Farooqui/Blood-Group-Prediction (MobileNetV2 + ResNet50 + EfficientNet-B3
-  // weighted ensemble, 87% test accuracy, Grad-CAM). Replace this entry and remove `placeholder` once confirmed.
   {
-    slug: "next",
-    name: "Next project",
-    tagline: "Something new is on the way.",
-    description: "A sixth project is being added soon.",
-    points: [],
-    stack: [],
-    tag: "Coming soon",
-    placeholder: true,
+    slug: "sitescout",
+    name: "SiteScout",
+    tagline: "Ask for a website in plain English; a real CLI crawls it.",
+    description:
+      "A chat app where you name a website and a sandboxed command-line crawler actually runs on the server. You watch each page get fetched live, then get a summary and schema-validated JSON. The model never writes commands; it only fills a validated task spec.",
+    points: [
+      "LLM fills a Pydantic TaskSpec; an approved-tool registry launches the CLI as an argv list with no shell and no API keys in its env",
+      "Live crawl over Server-Sent Events: radial crawl map, process console, honest exit-code statuses (partial, timed out, cancelled)",
+      "SSRF guard re-checked on every redirect, robots.txt honoured, Prompt Guard on input and injection scan on crawled pages",
+      "Summaries cite only pages really crawled, with a labelled extractive fallback; pytest covers SSRF, extraction and exit codes",
+    ],
+    stack: ["FastAPI", "Python", "React", "TypeScript", "Groq", "Docker"],
+    tag: "AI agents · Python",
+    repo: "https://github.com/Mukassir-web/sitescout",
+    live: "https://sitescout-wz36.onrender.com/app",
   },
 ];
 
@@ -285,6 +289,7 @@ export const faq: { keys: string[]; answer: string }[] = [
   { keys: ["quick", "dataset", "fine-tune", "finetune", "fine-tuning"], answer: "Quick Dataset turns PDF, Word and Markdown into fine-tuning datasets, bring-your-own-key across 4 LLM providers, with a cost estimate before every run, a 15-table Postgres schema and 108 backend tests." },
   { keys: ["safeplate", "hygiene", "food", "restaurant", "hackathon"], answer: "SafePlate Hyderabad is a food-hygiene transparency platform built for the MJCET × IEEE SMC hackathon. It folds raids, inspections and citizen reports into one trust-weighted score per restaurant, on free tiers." },
   { keys: ["safescreen", "parental", "android", "kotlin", "app"], answer: "SafeScreen is an on-device parental-control app for Android in Kotlin and Jetpack Compose, with a PBKDF2 PIN bound to the Keystore and a tamper log for parents." },
+  { keys: ["sitescout", "crawler", "crawl", "scraper", "scraping", "agent", "agents", "cli", "tool use", "subprocess"], answer: "SiteScout: name a website in chat and a sandboxed CLI crawler really runs on the server. You watch pages being fetched live over SSE, then get a summary and schema-validated JSON. The model only fills a validated task spec; it never writes commands. Live at sitescout-wz36.onrender.com." },
   { keys: ["airgap", "offline", "local", "on-device", "vulkan", "jni"], answer: "Airgap runs LLM chat fully offline on Android: Kotlin and Compose on top, a native JNI bridge to ggml underneath, with optional Vulkan GPU offload." },
   { keys: ["blood", "fingerprint", "grad-cam", "gradcam", "ensemble"], answer: "His Explainable Fingerprint-Based Blood Group Detection app uses a weighted ensemble of MobileNetV2, ResNet50 and EfficientNet-B3 (87% test accuracy) and returns a Grad-CAM heatmap with each prediction." },
   { keys: ["skill", "skills", "stack", "tech", "language", "languages", "know", "tensorflow", "pytorch"], answer: `Languages: JavaScript, TypeScript, Python, Java, SQL, Kotlin. He works across React, FastAPI, Node (Fastify) and PostgreSQL/pgvector, and on the ML side TensorFlow, PyTorch, scikit-learn, RAG and LLM evaluation.` },
@@ -329,6 +334,7 @@ export const categories: Record<string, WorkTag[]> = {
   safeplate: ["fullstack", "ai"],
   safescreen: ["android"],
   airgap: ["android", "ai"],
+  sitescout: ["ai", "fullstack", "python"],
 };
 
 /** Deeper, architecture-level notes used in Engineer mode. Taken from each README. */
@@ -341,6 +347,8 @@ export const engineering: Record<string, string> = {
     "Next.js app on Vercel with Supabase Postgres + PostGIS and row-level security on every table. SQL triggers and functions derive trust tiers, the decaying SafePlate Score (90-day time constant), outbreak detection (3+ sickness reports within 2 km in 48 h) and moderation SLAs. A GitHub Actions pipeline runs every 6 hours: Google News RSS, then Groq extraction to strict JSON (Gemini fallback), fuzzy matching and upsert. Citizen photos get magic-byte checks, an EXIF GPS check within 200 m, and SHA-256 plus perceptual-hash duplicate detection.",
   safescreen:
     "Kotlin + Jetpack Compose, fully on-device with no account or network. Time limits are computed from Android usage events; if Usage access is revoked, limited apps are paused rather than left unlimited. The PIN is a salted PBKDF2 hash bound to a non-exportable Android Keystore key, lockouts use the boot clock so clock or time-zone changes can't reset them, and tampering is logged for the parent. No data goes to cloud backup.",
+  sitescout:
+    "FastAPI orchestrator plus a standalone Python CLI (sitecrawl). gpt-oss-20b turns the prompt into a Pydantic TaskSpec (enum action, clamped limits, URL must be a host the user typed); an approved-tool registry builds an argv list and starts the CLI with asyncio.create_subprocess_exec in its own process group, stdin closed and no secrets in env. stderr JSON-lines events stream to the browser over SSE with Last-Event-ID resume; stdout must validate as sitecrawl.result/v1 and the exit code maps to the shown status. Timeouts and cancel send SIGTERM then SIGKILL to the group. gpt-oss-120b summarises inside an untrusted-content block and citations are kept only if they match crawled pages. Runs on Render's free tier in a non-root container.",
   airgap:
     "MVVM + Repository with no remote backend. Kotlin talks to a native ggml (llama.cpp) engine over JNI; generated tokens come back through callbacks into a coroutine Flow, and the ViewModel batches UI updates (about every 3 tokens) so Compose doesn't over-recompose. Generation runs on Dispatchers.Default, with optional Vulkan GPU offload. Room (SQLite) stores conversations and models; DataStore holds settings.",
 };
@@ -363,34 +371,35 @@ export const sourceLabel = (id: string) => sources.find((s) => s.id === id)?.lab
  * `skills` alone means it is listed as a skill but not shown in a project here.
  */
 export const evidence: { term: string; aliases: string[]; sources: string[] }[] = [
-  { term: "Python", aliases: ["python"], sources: ["open-doc", "quick-dataset", "skills"] },
+  { term: "Python", aliases: ["python"], sources: ["open-doc", "quick-dataset", "skills", "sitescout"] },
   { term: "PyTorch", aliases: ["pytorch", "torch"], sources: ["skills"] },
   { term: "Deep learning", aliases: ["deep learning", "neural network", "neural networks"], sources: ["skills"] },
   { term: "Machine learning", aliases: ["machine learning", "ml", "aiml", "ai/ml"], sources: ["research", "skills"] },
   { term: "RAG", aliases: ["rag", "retrieval augmented", "retrieval-augmented", "retrieval"], sources: ["open-doc"] },
-  { term: "LLMs", aliases: ["llm", "llms", "large language model", "genai", "generative ai", "gen ai", "gpt", "prompt"], sources: ["open-doc", "quick-dataset", "airgap"] },
+  { term: "LLMs", aliases: ["llm", "llms", "large language model", "genai", "generative ai", "gen ai", "gpt", "prompt"], sources: ["open-doc", "quick-dataset", "airgap", "sitescout"] },
   { term: "Vector search / embeddings", aliases: ["vector", "embedding", "embeddings", "pgvector", "semantic search", "rerank"], sources: ["open-doc"] },
   { term: "LLM evaluation", aliases: ["evaluation", "evals", "eval", "benchmark", "metrics", "faithfulness"], sources: ["open-doc"] },
   { term: "Fine-tuning data", aliases: ["fine-tuning", "fine tuning", "finetuning", "fine-tune", "dataset", "data pipeline", "training data", "annotation"], sources: ["quick-dataset"] },
   { term: "NLP", aliases: ["nlp", "natural language", "text processing"], sources: ["open-doc", "quick-dataset"] },
-  { term: "FastAPI / Python APIs", aliases: ["fastapi", "flask", "django", "rest api", "api", "apis", "backend", "back-end"], sources: ["open-doc", "quick-dataset"] },
+  { term: "FastAPI / Python APIs", aliases: ["fastapi", "flask", "django", "rest api", "api", "apis", "backend", "back-end"], sources: ["open-doc", "quick-dataset", "sitescout"] },
   { term: "PostgreSQL / SQL", aliases: ["postgres", "postgresql", "sql", "database", "databases", "supabase"], sources: ["open-doc", "quick-dataset", "safeplate"] },
   { term: "TypeScript", aliases: ["typescript", "javascript", "js", "node"], sources: ["experience", "quick-dataset", "safeplate"] },
-  { term: "React", aliases: ["react", "frontend", "front-end", "user interface"], sources: ["open-doc", "quick-dataset"] },
+  { term: "React", aliases: ["react", "frontend", "front-end", "user interface"], sources: ["open-doc", "quick-dataset", "sitescout"] },
   { term: "Next.js", aliases: ["next.js", "nextjs"], sources: ["safeplate", "skills"] },
   { term: "Full-stack", aliases: ["full-stack", "full stack", "fullstack", "web app", "web development"], sources: ["experience", "open-doc", "safeplate"] },
   { term: "Android / Kotlin", aliases: ["android", "kotlin", "jetpack", "compose", "mobile"], sources: ["safescreen", "airgap", "experience"] },
   { term: "On-device / edge AI", aliases: ["on-device", "edge", "offline", "llama.cpp", "ggml", "quantization", "quantized"], sources: ["airgap"] },
   { term: "C++ / JNI", aliases: ["c++", "jni", "native"], sources: ["airgap"] },
-  { term: "Security", aliases: ["security", "secure", "cryptography", "auth"], sources: ["safescreen", "open-doc"] },
+  { term: "Security", aliases: ["security", "secure", "cryptography", "auth"], sources: ["sitescout", "safescreen", "open-doc"] },
   { term: "Responsible AI / fairness", aliases: ["fairness", "bias", "responsible ai", "ethics", "ethical"], sources: ["research"] },
   { term: "Research", aliases: ["research", "paper", "publication", "publish"], sources: ["research"] },
-  { term: "Docker", aliases: ["docker", "container"], sources: ["open-doc", "skills"] },
+  { term: "Docker", aliases: ["docker", "container"], sources: ["open-doc", "skills", "sitescout"] },
   { term: "CI/CD", aliases: ["ci/cd", "github actions", "ci", "continuous integration"], sources: ["safeplate", "open-doc"] },
-  { term: "Cloud deployment", aliases: ["deploy", "deployment", "vercel", "render", "production"], sources: ["open-doc", "safeplate"] },
+  { term: "Cloud deployment", aliases: ["deploy", "deployment", "vercel", "render", "production"], sources: ["open-doc", "safeplate", "sitescout"] },
   { term: "Java", aliases: ["java"], sources: ["skills"] },
   { term: "TensorFlow", aliases: ["tensorflow", "keras"], sources: ["skills"] },
   { term: "scikit-learn", aliases: ["scikit-learn", "sklearn", "scikit"], sources: ["research", "skills"] },
+  { term: "AI agents / tool use", aliases: ["agent", "agents", "agentic", "tool use", "tool calling", "function calling", "crawler", "web scraping", "scraping", "sse", "streaming"], sources: ["sitescout"] },
   { term: "Computer vision / CNNs", aliases: ["computer vision", "cnn", "cnns", "image classification", "medical imaging"], sources: ["research"] },
   { term: "Node.js", aliases: ["node.js", "nodejs", "fastify", "express"], sources: ["experience"] },
   { term: "Testing", aliases: ["pytest", "testing", "unit tests", "test-driven"], sources: ["quick-dataset", "open-doc"] },

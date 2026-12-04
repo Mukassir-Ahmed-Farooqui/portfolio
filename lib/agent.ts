@@ -138,6 +138,7 @@ const PROJECT_ALIASES: Record<string, string[]> = {
   safeplate: ["safeplate", "safe plate", "food hygiene", "hygiene"],
   safescreen: ["safescreen", "safe screen", "parental"],
   airgap: ["airgap", "air gap", "offline llm", "offline ai", "offline chat"],
+  sitescout: ["sitescout", "site scout", "crawler", "web crawler", "scraper"],
 };
 
 const TAG_ALIASES: Record<Exclude<WorkTag, "all">, string[]> = {
