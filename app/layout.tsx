@@ -8,7 +8,7 @@ const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", weig
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb", weight: ["400", "500"], display: "swap" });
 
-const title = `${profile.name}: AIML Engineer`;
+const title = `${profile.name}: ${profile.role}`;
 const description =
   "Final-year AIML at CBIT. Builds RAG systems with measured evals, ships full-stack at NashtaNow, and won the Best Paper Award at ICCMM-26. Ask the on-site AI anything.";
 
@@ -31,7 +31,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "AIML Engineer",
+  jobTitle: profile.role,
   email: `mailto:${profile.email}`,
   url: profile.site,
   sameAs: [profile.github, profile.linkedin],

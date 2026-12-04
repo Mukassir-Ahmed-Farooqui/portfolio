@@ -6,7 +6,7 @@ export const profile = {
   name: "Mukassir Ahmed Farooqui",
   short: "Mukassir",
   initials: "MAF",
-  role: "AIML Engineer",
+  role: "AI & Software Engineer",
   location: "Hyderabad, India",
   education: "Final-year B.E. in Artificial Intelligence & Machine Learning at CBIT, Hyderabad (2023–2027)",
   status: "Open to AI/ML · Full-stack · Backend · Android · 2027",

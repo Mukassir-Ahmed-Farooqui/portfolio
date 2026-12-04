@@ -36,7 +36,7 @@ export function Hero() {
     <section id="hero" className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col px-5 pb-10 pt-28 md:px-[72px] md:pt-40 lg:pb-12">
       <div className="grid flex-1 items-center gap-10 lg:grid-cols-[1fr_420px] lg:gap-10">
         <div>
-          {ready && <Scramble text={`${profile.name} — AIML Engineer, Hyderabad`} className="label mb-6 block md:mb-7" delay={150} />}
+          {ready && <Scramble text={`${profile.name} — ${profile.role}, Hyderabad`} className="label mb-6 block md:mb-7" delay={150} />}
           {!ready && <span className="label mb-6 block opacity-0 md:mb-7">{profile.name}</span>}
           <h1 className="font-display text-[clamp(3rem,7.6vw,5.9rem)] font-medium leading-[0.95] tracking-[-0.045em]">
             <span className="sr-only">Building intelligent things that actually ship.</span>
