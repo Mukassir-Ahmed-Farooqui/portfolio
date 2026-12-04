@@ -40,8 +40,21 @@ export const useChat = () => {
 const uid = () => Math.random().toString(36).slice(2, 10);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
-export function draftIntro(d: Omit<IntroData, "message">, fitRole?: string) {
-  return `Hi Mukassir,\n\nI'm ${d.name} from ${d.company}. I came across your portfolio and would like to talk about a ${d.role} role${fitRole && fitRole !== d.role ? ` (I matched it against your work as ${fitRole})` : ""}. Are you open to a short call this week or next?\n\nYou can reach me at ${d.email}.\n\nBest,\n${d.name}`;
+const ACRONYMS = ["ml", "ai", "llm", "nlp", "sde", "swe", "ui", "ux", "qa", "cv", "mlops", "genai", "rag"];
+const titleIfLower = (x: string) => (x && x === x.toLowerCase() ? x.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : x);
+const tidyRole = (r: string) =>
+  r.trim().split(/\s+/).map((w) => (ACRONYMS.includes(w.toLowerCase()) ? (w.toLowerCase() === "genai" ? "GenAI" : w.toLowerCase() === "mlops" ? "MLOps" : w.toUpperCase()) : w === w.toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
+const article = (w: string) => (/^([aeiou]|ML\b|AI\b|LLM\b|NLP\b|SDE\b|SWE\b|UI\b|UX\b|MLOps)/i.test(w) && !/^(u[nk]i|use)/i.test(w) ? "an" : "a");
+
+export function tidyIntro(d: Omit<IntroData, "message">) {
+  return { ...d, name: titleIfLower(d.name.trim()), company: d.company.trim() === d.company.trim().toLowerCase() && d.company.trim().length <= 4 ? d.company.trim().toUpperCase() : titleIfLower(d.company.trim()), role: tidyRole(d.role) };
+}
+
+export function draftIntro(raw: Omit<IntroData, "message">, fitRole?: string) {
+  const d = tidyIntro(raw);
+  const role = d.role.replace(/\s+role$/i, "");
+  const fit = fitRole && tidyRole(fitRole) !== role ? ` It lines up well with the ${tidyRole(fitRole)} work on your site.` : "";
+  return `Hi Mukassir,\n\nI'm ${d.name} from ${d.company}. I came across your portfolio and would like to talk to you about ${article(role)} ${role} role.${fit} Would you be open to a short call this week or next?\n\nYou can reach me at ${d.email}.\n\nBest regards,\n${d.name}\n${d.company}`;
 }
 
 export function ChatProvider({ children }: { children: React.ReactNode }) {

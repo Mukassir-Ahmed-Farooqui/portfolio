@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { profile } from "@/lib/knowledge";
 import { useSite } from "../SiteProvider";
-import { useChat, type IntroData } from "./ChatProvider";
+import { useChat, tidyIntro, type IntroData } from "./ChatProvider";
 
 /** Editable intro the visitor confirms before it's sent to Mukassir. */
 export function IntroDraft({ initial }: { initial: IntroData }) {
@@ -15,7 +15,8 @@ export function IntroDraft({ initial }: { initial: IntroData }) {
   const shownAt = useRef(Date.now());
   const hp = useRef<HTMLInputElement>(null);
 
-  const subjectText = `Intro: ${initial.name} (${initial.company}) · ${initial.role}`;
+  const t = tidyIntro(initial);
+  const subjectText = `Intro: ${t.name} (${t.company}) · ${t.role}`;
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(msg)}`;
   const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(msg)}`;
 
