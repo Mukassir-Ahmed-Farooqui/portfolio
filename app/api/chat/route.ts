@@ -116,7 +116,10 @@ export async function POST(req: NextRequest) {
     .slice(-6);
   const last = history.at(-1);
   if (!last || last.role !== "user" || !last.content.trim()) return Response.json({ error: "Empty question" }, { status: 400 });
-  const jd = body.mode === "jd" || looksLikeJD(last.content);
+  const wantsIntro =
+    (/\b(hire|hiring|recruit|interview|introduce|intro|get in touch|reach out|contact him|talk to him|connect (me|us)|schedule a call)\b/i.test(last.content) && !/\?$/.test(last.content.trim())) ||
+    /\b(i|we)('d| would)? (want|like|love) to (hire|interview|talk to|meet|contact)\b/i.test(last.content);
+  const jd = !(wantsIntro && !looksLikeJD(last.content)) && (body.mode === "jd" || looksLikeJD(last.content));
   const q = last.content.slice(0, jd ? 6000 : 600);
   const hasKey = Boolean(process.env.GROQ_API_KEY);
 
@@ -176,7 +179,7 @@ export async function POST(req: NextRequest) {
         }
 
         // ---------------- intro handoff ----------------
-        if (/\b(hire|hiring|recruit|interview|introduce|intro|get in touch|reach out|contact him|talk to him|connect (me|us)|schedule a call)\b/i.test(q) && !/\?$/.test(q.trim()) || /\b(i|we)('d| would)? (want|like|love) to (hire|interview|talk to|meet|contact)\b/i.test(q)) {
+        if (wantsIntro) {
           send({ type: "intro" });
           await sendText("Wonderful. I'll draft a short intro and send it straight to Mukassir. First, what's your name?");
           send({ type: "sources", ids: ["contact"] });

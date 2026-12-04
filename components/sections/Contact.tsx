@@ -6,7 +6,7 @@ import { Scramble } from "../motion/Scramble";
 import { useChat } from "../chat/ChatProvider";
 
 export function Contact() {
-  const { ask } = useChat();
+  const { ask, setMode } = useChat();
   return (
     <section id="contact" className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-[72px] md:py-36">
       <div data-source="contact" className="card relative overflow-hidden rounded-[32px] p-7 md:p-16">
@@ -21,7 +21,7 @@ export function Contact() {
             {profile.email}
           </a>
           <div className="relative mt-10 flex flex-wrap gap-3">
-            <Button onClick={() => ask("I'd like to hire him")}>Get an AI intro →</Button>
+            <Button onClick={() => { setMode("ask"); ask("I'd like to hire him", { mode: "ask" }); }}>Get an AI intro →</Button>
             <Button href={profile.resume} download variant="ghost">Download résumé</Button>
             <Button href={profile.linkedin} external variant="ghost">LinkedIn ↗</Button>
             <Button href={profile.github} external variant="ghost">GitHub ↗</Button>
