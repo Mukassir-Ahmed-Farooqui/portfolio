@@ -101,8 +101,8 @@ export const projects: Project[] = [
     repo: "https://github.com/Mukassir-Ahmed-Farooqui/SafePlate",
     live: "https://safeplate-hyderabad.vercel.app",
     stats: [
-      { value: 62, label: "Restaurants seeded" },
-      { value: 111, label: "Real raid signals" },
+      { value: 64, label: "Restaurants tracked" },
+      { value: 127, label: "Findings recorded" },
     ],
   },
   {
