@@ -148,7 +148,7 @@ export const projects: Project[] = [
     ],
     stack: ["FastAPI", "Python", "React", "TypeScript", "Groq", "Docker"],
     tag: "AI agents · Python",
-    repo: "https://github.com/Mukassir-web/sitescout",
+    repo: "https://github.com/Mukassir-Ahmed-Farooqui/sitescout",
     live: "https://sitescout-wz36.onrender.com/app",
   },
 ];
