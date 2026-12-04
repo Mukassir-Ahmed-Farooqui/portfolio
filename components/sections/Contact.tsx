@@ -4,6 +4,7 @@ import { Button } from "../ui/Button";
 import { RevealTitle, Reveal } from "../motion/Reveal";
 import { Scramble } from "../motion/Scramble";
 import { useChat } from "../chat/ChatProvider";
+import { gmailCompose } from "@/lib/gmail";
 
 export function Contact() {
   const { ask, setMode } = useChat();
@@ -17,7 +18,7 @@ export function Contact() {
         </RevealTitle>
         <Reveal delay={0.1}>
           <p className="relative mt-6 max-w-[560px] text-lg text-muted">Open to AI/ML roles from 2027. The quickest way to reach me is email, or let my AI draft an intro for you.</p>
-          <a href={`mailto:${profile.email}`} className="relative mt-8 inline-block break-all font-display text-2xl tracking-tight underline decoration-line decoration-1 underline-offset-8 transition-colors hover:decoration-lime md:text-4xl">
+          <a href={gmailCompose(profile.email)} target="_blank" rel="noopener noreferrer" className="relative mt-8 inline-block break-all font-display text-2xl tracking-tight underline decoration-line decoration-1 underline-offset-8 transition-colors hover:decoration-lime md:text-4xl">
             {profile.email}
           </a>
           <div className="relative mt-10 flex flex-wrap gap-3">

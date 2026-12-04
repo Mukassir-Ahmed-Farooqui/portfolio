@@ -1,4 +1,5 @@
 "use client";
+import { gmailCompose } from "@/lib/gmail";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { profile } from "@/lib/knowledge";
@@ -26,7 +27,7 @@ export function Footer() {
         <nav className="flex gap-6 text-sm text-muted">
           <a className="hover:text-fg" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
           <a className="hover:text-fg" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="hover:text-fg" href={`mailto:${profile.email}`}>Email</a>
+          <a className="hover:text-fg" href={gmailCompose(profile.email)} target="_blank" rel="noopener noreferrer">Email</a>
           <a className="hover:text-fg" href={profile.resume} download>Résumé</a>
         </nav>
       </div>
