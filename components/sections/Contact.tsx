@@ -17,7 +17,7 @@ export function Contact() {
           Let&apos;s build something that <span className="grad-text">ships</span><span className="text-violet">.</span>
         </RevealTitle>
         <Reveal delay={0.1}>
-          <p className="relative mt-6 max-w-[560px] text-lg text-muted">Open to AI/ML roles from 2027. The quickest way to reach me is email, or let my AI draft an intro for you.</p>
+          <p className="relative mt-6 max-w-[560px] text-lg text-muted">Open to AI/ML, full-stack, backend and Android roles from 2027. The quickest way to reach me is email, or let my AI draft an intro for you.</p>
           <a href={gmailCompose(profile.email)} target="_blank" rel="noopener noreferrer" className="relative mt-8 inline-block break-all font-display text-2xl tracking-tight underline decoration-line decoration-1 underline-offset-8 transition-colors hover:decoration-lime md:text-4xl">
             {profile.email}
           </a>

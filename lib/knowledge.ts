@@ -9,7 +9,7 @@ export const profile = {
   role: "AIML Engineer",
   location: "Hyderabad, India",
   education: "Final-year B.E. in Artificial Intelligence & Machine Learning at CBIT, Hyderabad (2023–2027)",
-  status: "Open to AI/ML roles · 2027",
+  status: "Open to AI/ML · Full-stack · Backend · Android · 2027",
   email: "mukassirahmedfarooqui23@gmail.com",
   github: "https://github.com/Mukassir-Ahmed-Farooqui",
   linkedin: "https://www.linkedin.com/in/mukassir-ahmed-farooqui-392a63230/",
@@ -264,7 +264,7 @@ export const suggestions = [
 export const knowledgeText = `
 NAME: ${profile.name} (goes by Mukassir). Based in ${profile.location}. Phone: not shared here; use email.
 SUMMARY: ${profile.summary}
-STATUS: Open to AI/ML roles starting 2027.
+STATUS: Open to AI/ML, full-stack, backend and Android roles starting 2027.
 CONTACT: email ${profile.email}; GitHub ${profile.github}; LinkedIn ${profile.linkedin}; résumé PDF on the site.
 EDUCATION: ${education.map((e) => `${e.degree}, ${e.school}, ${e.score}, ${e.period}`).join("; ")}.
 EXPERIENCE:
@@ -283,7 +283,7 @@ OTHER PROJECT (on his résumé, not featured on this page yet): Explainable Fing
 
 export const faq: { keys: string[]; answer: string }[] = [
   { keys: ["impressive", "best", "proud", "flagship", "top", "built", "opendoc", "open-doc", "rag"], answer: "OpenDoc: a live document Q&A app with page-level citations that declines when the answer isn't in the documents. Measured 97.3% faithfulness, 97.2% citation precision and 100% correct refusals on a 38-question test set." },
-  { keys: ["open", "hire", "hiring", "role", "roles", "available", "intern", "work with"], answer: "Yes. Mukassir is open to AI/ML roles starting 2027, when he graduates from CBIT. Email mukassirahmedfarooqui23@gmail.com, or I can draft an intro for you." },
+  { keys: ["open", "hire", "hiring", "role", "roles", "available", "intern", "work with"], answer: "Yes. Mukassir is open to AI/ML, full-stack, backend and Android roles starting 2027, when he graduates from CBIT. Email mukassirahmedfarooqui23@gmail.com, or I can draft an intro for you." },
   { keys: ["research", "paper", "papers", "fairness", "publish", "publication", "iccmm", "award", "best paper", "alzheimer", "icisc", "mri"], answer: "He has two papers. As first author, \"Fairness Under Distribution Shift\" won the Best Paper Award at ICCMM-26: under feature shift, logistic regression's fairness gap grew by 0.26 while Random Forest stayed near 0.03. As co-author, an IEEE ICISC 2026 oral paper showed a compact CNN reaching 98.3% on 6,400 MRI scans vs 40.41% for a pretrained ResNet18." },
   { keys: ["nashtanow", "nashta", "experience", "job", "startup", "company", "full-stack", "fullstack", "intern", "internship", "pixel quest"], answer: "He's a part-time full-stack developer at NashtaNow, a live food-ordering startup, on a TypeScript monorepo (Fastify + PostgreSQL serving four React apps); he shipped the customer app to Google Play. Before that he was an Android intern at Pixel Quest Solutions (Dec 2023 – Jun 2024), building a Kotlin doctor–patient app." },
   { keys: ["quick", "dataset", "fine-tune", "finetune", "fine-tuning"], answer: "Quick Dataset turns PDF, Word and Markdown into fine-tuning datasets, bring-your-own-key across 4 LLM providers, with a cost estimate before every run, a 15-table Postgres schema and 108 backend tests." },

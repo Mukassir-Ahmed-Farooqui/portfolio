@@ -46,7 +46,7 @@ export function Nav() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-violet shadow-[0_0_14px_var(--violet)]" />
           </span>
-          {profile.status}
+          <span className="whitespace-nowrap">{profile.status}</span>
         </div>
         <div className="flex items-center gap-1 md:gap-3">
           <ul className="hidden items-center md:flex">

@@ -16,7 +16,7 @@ export default function OG() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", width: 72, height: 72, border: "2px solid #262626", borderRadius: 18, alignItems: "center", justifyContent: "center", fontSize: 24, color: "#c6f432" }}>MAF</div>
-          <div style={{ display: "flex", fontSize: 22, color: "#a78bfa", letterSpacing: 3 }}>OPEN TO AI/ML ROLES · 2027</div>
+          <div style={{ display: "flex", fontSize: 22, color: "#a78bfa", letterSpacing: 3 }}>OPEN TO AI/ML · FULL-STACK · BACKEND · ANDROID · 2027</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -3, display: "flex", flexWrap: "wrap" }}>
